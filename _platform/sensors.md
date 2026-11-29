@@ -41,6 +41,24 @@ val turned = armAngle.fraction * 270.degrees
 
 `voltage` is in volts, from 0 to `maxVoltage`, 3.3 V on REV hubs, and `fraction` is the share of it, from 0 to 1.
 
+An absolute encoder on an analog port, like an Axon servo's fourth wire, is an `AbsoluteEncoder`: an angle within
+one turn of the encoder, and a position that counts the turns as the voltage jumps from one end to the other.
+
+```kotlin
+// On a turret's gear: 20 encoder turns for every 48 of the turret
+val turretAngle = AbsoluteEncoder(this, "turretAngle", gearRatio = 20.0 / 48)
+...
+turretAngle.angle       // the encoder's own angle, 0 to 360°
+turretAngle.position    // the turret's, through the gears, counting turns since INIT
+```
+
+Calibrate it, as encoders differ: turn it slowly through a whole turn while the graphs page shows `<name> volts`, and
+set `minVoltage` and `maxVoltage` to the lowest and highest voltage, `direction` to `R` when the voltage falls as it
+turns forward, and `zero` to its angle where the mechanism's zero is. Axon servos give about 0 to 3.3 V over a turn,
+falling as the servo turns forward, though one team measured only 0.17 to 3.14 V. Counting turns needs a reading at
+least every half turn, so it reads every loop. A reading that jumps further than `maxChangePerRead` (90°) is set aside
+unless the next one agrees, as Axons give odd readings where the voltage wraps.
+
 Digital and analog sensors and motor encoders come with the hub's bulk read, taken once per loop when something reads
 them: everything in a loop sees the same values, and a sensor nothing reads costs nothing.
 

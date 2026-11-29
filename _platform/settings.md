@@ -114,7 +114,8 @@ in a running opmode, and stay on the robot until the next install of the app. Th
 as the Control Hub itself serves it.
 
 Edits on the robot are lost when a new build is installed, which starts from the build's own settings file. To keep
-them, use the page's **Download** link and copy the file into the project.
+them, run the Gradle task `pullConfig`, which writes the robot's settings into the project's file and lists what changed,
+or use the page's **Download** link and copy the file into the project.
 
 From a script, `POST http://192.168.43.1:8080/bear/config.properties` with the text as `text/plain` replaces the
 settings, and `GET` reads them. Over USB, run `adb forward tcp:8080 tcp:8080` and use `localhost:8080` instead. The

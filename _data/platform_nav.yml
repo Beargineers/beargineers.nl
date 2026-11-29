@@ -23,6 +23,7 @@
 - title: Tools
   pages:
     - telemetry
+    - tuning
     - units-and-geometry
     - control
 - title: Under the hood

@@ -87,7 +87,9 @@ can be zero.
 ## Tuning
 
 The defaults were tuned on a 12 kg mecanum robot with `drive.nominalVoltage = 12`: 60 cm in 0.9 s and a quarter turn in
-0.7 s, within 1 cm and 1°. Another robot may need other numbers.
+0.7 s, within 1 cm and 1°. Another robot may need other numbers. The [Tune opmode]({{ '/platform/tuning/' | relative_url }})
+measures the friction powers (`follower: characterize forward`, `strafe` and `turn`), and runs test moves that say how
+long each took and how far it overshot (`follower: test moves`); or do it by hand:
 
 1. **Friction powers:** raise a power slowly until the robot moves. Offer commands for it in a tuning opmode (see
    [Telemetry]({{ '/platform/telemetry/' | relative_url }})) and watch the robot.

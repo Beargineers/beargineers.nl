@@ -107,6 +107,7 @@ they work the same on Windows, macOS and Linux. In Android Studio, they are in t
 | Task                                    | Does                                                                      |
 |-----------------------------------------|---------------------------------------------------------------------------|
 | `sendConfig`                            | sends `res/raw/config.properties` to the robot; `--file=other.properties` sends another file |
+| `pullConfig`                            | writes the robot's config into `res/raw/config.properties`, listing the settings changed on the robot, like [tuning]({{ '/platform/tuning/' | relative_url }}) results |
 | `robotCommand --name="forward 60 cm"`   | starts a command; without a name, lists the ones offered now              |
 | `downloadMatchLogs`                     | downloads the match logs into a new folder in `TeamCode/matchLogs`, and deletes them from the robot; `--into=folder` puts them elsewhere |
 
