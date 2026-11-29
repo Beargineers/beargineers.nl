@@ -81,9 +81,9 @@ friction power, if any.
 ### Test moves
 
 `test moves` drives the follower through moves its gains have to handle, `follower.tuning.moveDistance` (60 cm) long,
-from where the robot is: it needs that much room ahead and to the right. A move that stalls stops them all, as the
-robot likely hit something. Change the gains on the settings page, run it again, and compare: the time, the overshoot,
-and how close each move ended. The graphs show each move, as in [tuning the follower]({{ '/platform/path-following/' | relative_url }}#tuning).
+from where the robot is: it needs that much room plus the robot's own size ahead and to the right, and in the corner
+between, where the diagonal goes. A move that stalls stops them all, as the robot likely hit something. Change the
+gains on the settings page, run it again, and compare: the time, the overshoot, and how close each move ended. The graphs show each move, as in [tuning the follower]({{ '/platform/path-following/' | relative_url }}#tuning).
 
 ### Finding a flywheel's gains
 
