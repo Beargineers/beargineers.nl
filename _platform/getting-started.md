@@ -31,7 +31,17 @@ in Kotlin on BearPlatform, and without FIRST's Java samples, which don't use it.
      names means a motor is plugged into another port than configured.
    - Push the robot by hand and watch **Pose**: x should grow when it moves forward, y when it moves to its left.
    - Drive! The left stick moves, the right stick turns.
-7. Put the robot on the floor with some room, facing away from you, and start **Auto**: it drives a 60 cm square.
+7. Put the robot on the floor with some room, facing away from you, and INIT **Auto**. Pick the alliance with gamepad
+   1's dpad, then START: it drives a 60 cm square, to the left for red and mirrored to the right for blue. The pick
+   stays for the next run (see [Choices in INIT]({{ '/platform/opmodes/' | relative_url }}#choices-in-init)).
+8. With 2 m of room ahead of the robot and to its right, start **Tune**. Gamepad 1's dpad picks a tuning and A runs
+   it:
+   - `follower: characterize forward`, `strafe` and `turn` measure how your robot drives and suggest the power it
+     needs to start moving. Press X to apply it.
+   - `follower: test moves` shows how quickly and closely the follower moves the robot with those settings.
+
+   Applied settings stay on the robot until the next install. To keep them, run `./gradlew :TeamCode:pullConfig` and
+   commit `config.properties` (see [Tuning]({{ '/platform/tuning/' | relative_url }})).
 
 Settings like a motor's direction don't need a rebuild: with the laptop on the robot's WiFi,
 <http://192.168.43.1:8080/bear/config> changes them live (see [Settings]({{ '/platform/settings/' | relative_url }})).
@@ -43,6 +53,7 @@ Settings like a motor's direction don't need a rebuild: with the laptop on the r
 | `java/.../MyRobot.kt`                        | The robot: the parts it is made of                                         |
 | `java/.../Driving.kt`                        | The TeleOp                                                                 |
 | `java/.../Auto.kt`                           | An autonomous                                                              |
+| `java/.../Tune.kt`                           | Measures the robot and suggests settings                                   |
 | `java/.../Claw.kt`                           | An example part to start your own from; not on the robot until you add it  |
 | `res/raw/config.properties`                  | The robot's settings                                                       |
 
@@ -53,22 +64,26 @@ annotations.
 
 A project made from FIRST's FtcRobotController needs three things.
 
-The Kotlin plugin, in the `plugins` block of the project's `build.gradle`, next to the Android ones:
+The Kotlin plugin and BearPlatform's, in the `plugins` block of the project's `build.gradle`, next to the Android ones.
+BearPlatform's plugin adds the [Gradle tasks]({{ '/platform/telemetry/' | relative_url }}#gradle-tasks) that talk to
+the robot; keep it at the same version as the library:
 
 ```groovy
 plugins {
     id 'com.android.application' version '8.13.2' apply false
     id 'com.android.library' version '8.13.2' apply false
     id 'org.jetbrains.kotlin.android' version '2.2.20' apply false
+    id 'nl.beargineers.platform' version '0.3.0' apply false
 }
 ```
 
-In `TeamCode/build.gradle`: the plugin applied, Kotlin set to the Java 8 bytecode the Control Hub runs, and the
+In `TeamCode/build.gradle`: both plugins applied, Kotlin set to the Java 8 bytecode the Control Hub runs, and the
 library:
 
 ```groovy
 apply plugin: 'com.android.application'
 apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'nl.beargineers.platform'
 
 // ...what was there before...
 
@@ -80,7 +95,7 @@ kotlin {
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation 'nl.beargineers.platform:ftc:0.2.0'
+    implementation 'nl.beargineers.platform:ftc:0.3.0'
 }
 ```
 
@@ -89,8 +104,8 @@ opmodes can live side by side in one project.
 
 ## Updates
 
-- **BearPlatform:** change the version in `TeamCode/build.gradle`. Release notes say what changed and how to update
-  robot code.
+- **BearPlatform:** change the version in `TeamCode/build.gradle`, and the plugin's in `build.gradle` to the same.
+  [Release notes](https://github.com/Beargineers/BearPlatform/releases) say what changed and how to update robot code.
 - **FTC SDK and the Quickstart:** when FIRST releases a new SDK, it comes to the Quickstart too. Pull it into your fork:
 
   ```
