@@ -53,6 +53,21 @@ Graphs keep the last 30 seconds or so of every value, at most one sample per 10 
 The platform graphs some values itself: `loop ms` (every loop's time, where a loop longer than 10 ms always shows up),
 `battery`, the robot's pose (`x cm`, `y cm`, `heading deg`), and the path follower's errors and powers.
 
+### The field view
+
+Above the graphs, the page draws the field as the audience sees it, with its tiles, and the robot on it: where its
+localizer says it is, the track it drove, and where the path follower drives to, the last pose as a dashed outline.
+The robot is drawn as big as `robotSize.length` and `robotSize.width` say (18 inches each by default). Which way the
+field's x axis points comes from the season's field (see [Units and geometry]({{ '/platform/units-and-geometry/' | relative_url }})).
+
+`mark(label, point)` marks a point on it, like `show()` a line, for the loop it was marked in:
+
+```kotlin
+everyTick { mark("goal", robot.goal) }
+```
+
+A pose marks the way it faces too, like where the robot means to shoot from.
+
 ## Logs
 
 `log("...")` writes a message to the robot's log, from a part with the part's path in front:
