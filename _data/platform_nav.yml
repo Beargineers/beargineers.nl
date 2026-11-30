@@ -24,6 +24,7 @@
   pages:
     - telemetry
     - tuning
+    - simulator
     - units-and-geometry
     - control
 - title: Under the hood

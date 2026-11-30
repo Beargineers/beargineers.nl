@@ -46,6 +46,13 @@ in Kotlin on BearPlatform, and without FIRST's Java samples, which don't use it.
 Settings like a motor's direction don't need a rebuild: with the laptop on the robot's WiFi,
 <http://192.168.43.1:8080/bear/config> changes them live (see [Settings]({{ '/platform/settings/' | relative_url }})).
 
+### Without a robot
+
+`./gradlew :TeamCode:simulate` runs the opmodes on the laptop, on a simulated robot, from a Driver Station in the
+browser at <http://localhost:8080/bear/driverstation>. INIT and START **Auto** there, and the field view shows it drive
+its square; **Driving** drives with a gamepad plugged into the laptop, or the keyboard. See
+[Simulator]({{ '/platform/simulator/' | relative_url }}).
+
 ### What's in the project
 
 | In `TeamCode/src/main`                       | What                                                                       |
@@ -73,7 +80,7 @@ plugins {
     id 'com.android.application' version '8.13.2' apply false
     id 'com.android.library' version '8.13.2' apply false
     id 'org.jetbrains.kotlin.android' version '2.2.20' apply false
-    id 'nl.beargineers.platform' version '0.3.0' apply false
+    id 'nl.beargineers.platform' version '0.4.0' apply false
 }
 ```
 
@@ -95,7 +102,7 @@ kotlin {
 
 dependencies {
     implementation project(':FtcRobotController')
-    implementation 'nl.beargineers.platform:ftc:0.3.0'
+    implementation 'nl.beargineers.platform:ftc:0.4.0'
 }
 ```
 
