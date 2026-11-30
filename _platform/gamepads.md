@@ -52,15 +52,17 @@ override suspend fun CoroutineScope.onStart() {
 
 Handlers last as long as the code that set them up: handlers set up in `onInit` stop at START, handlers set up in
 `onStart` work until the opmode ends (see [Robot code over time]({{ '/platform/robot-code-over-time/' | relative_url }})).
-In INIT, buttons can pick an alliance or a starting position:
+In INIT, buttons can get the robot ready, like telling it where it stands:
 
 ```kotlin
 override suspend fun CoroutineScope.onInit() {
-    controller1.x.onPress { alliance = Alliance.BLUE }
-    controller1.b.onPress { alliance = Alliance.RED }
-    everyTick { show("Alliance (X blue, B red)", alliance) }
+    controller1.a.onPress { robot.localizer.pose = Pose.ZERO }
+    everyTick { show("Pose (A: zero)", robot.localizer.pose) }
 }
 ```
+
+For picking the alliance, the starting position or the routine, opmodes have
+[choices]({{ '/platform/opmodes/' | relative_url }}#choices-in-init), on the dpad.
 
 Robot code can also wait for a button: `controller1.a.awaitPress()` and `awaitRelease()` return at the next press or
 release. A press in the current loop, before the wait started, doesn't count.

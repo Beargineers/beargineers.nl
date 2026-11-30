@@ -18,8 +18,13 @@ part's `update()`. Loops are much faster than anyone can read, so lines are only
 `telemetry.updateInterval` (100 ms): in the loops between, `show()` does nothing and values are never turned into text.
 For a value that is costly to make, pass a block, like the pose above: it runs only in loops that collect lines.
 
-The Driver Station's first lines are the platform's own: how long loops take, like *Loop: 2.4 ms average, 6.1 ms
-longest*, and the battery, like *Battery: 12.6 V, lowest 12.1 V*.
+The Driver Station's first lines are the platform's own. Until START, those are the opmode's
+[choices]({{ '/platform/opmodes/' | relative_url }}#choices-in-init), then what needs attention, a line each marked ⚠,
+like *⚠ Battery at 11.8 V: charge or swap it*; the log tells more. From START, they tell how long loops take, like
+*Loop: 2.4 ms average, 6.1 ms longest*, and how the battery is doing, like *Battery: 12.6 V, lowest 12.1 V*.
+
+`showAtTop(line)` shows a line above all others, so it stays in its place however many lines come after it: for what
+the drivers act on, like a menu. The choices are shown that way.
 
 ## Graphs
 
@@ -78,8 +83,8 @@ the robot did, change settings and try again. The Gradle task `robotCommand --na
 
 ## Battery
 
-Every opmode watches the battery: the line on the Driver Station, a `battery` graph, a warning at INIT below
-`battery.low` (12 V), and the lowest voltage of the opmode in the log. The battery is read a few times a second, as each
+Every opmode watches the battery: a warning at INIT below `battery.low` (12 V), the line on the Driver Station from
+START, a `battery` graph, and the lowest voltage of the opmode in the log. The battery is read a few times a second, as each
 reading is a request to the hub of its own.
 
 ## The robot's web pages
