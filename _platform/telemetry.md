@@ -26,6 +26,17 @@ like *⚠ Battery at 11.8 V: charge or swap it*; the log tells more. From START,
 `showAtTop(line)` shows a line above all others, so it stays in its place however many lines come after it: for what
 the drivers act on, like a menu. The choices are shown that way.
 
+Lines can have bold and colors, which the Driver Station shows as HTML. The platform's warnings are amber, the chosen
+line of a menu has its name in bold, and an alliance shows in its color, in the choices and in `show("Alliance",
+alliance)`, so a wrong one stands out. Your own lines can have them too:
+
+```kotlin
+show(Styled.plain("Flywheel: ") + Styled.colored("ready", "#4CAF50"))
+```
+
+Text in a `Styled` line is never taken for HTML, and the log and the graphs page get it plain. `telemetry.html = false`
+shows every line as plain text.
+
 ## Graphs
 
 `graph(name, value)` records a number for the robot's live graphs:

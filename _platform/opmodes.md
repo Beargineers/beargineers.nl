@@ -54,7 +54,7 @@ Pressing INIT on the Driver Station:
 4. picks the remembered options of the opmode's [choices](#choices-in-init) and shows them;
 5. starts `onInit`, and loops until START.
 
-Until START, the Driver Station also shows what needs attention, a line each marked ⚠, below the choices: settings
+Until START, the Driver Station also shows what needs attention, a line each marked ⚠ in amber, below the choices: settings
 nobody uses (often typos, with a "did you mean" hint), warnings from the robot's parts, and a battery below
 `battery.low` (12 V). The log tells more about each.
 
