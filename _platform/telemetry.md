@@ -58,7 +58,8 @@ The platform graphs some values itself: `loop ms` (every loop's time, where a lo
 Above the graphs, the page draws the field as the audience sees it, with its tiles, and the robot on it: where its
 localizer says it is, the track it drove, and where the path follower drives to, the last pose as a dashed outline.
 The robot is drawn as big as `robotSize.length` and `robotSize.width` say (18 inches each by default). Which way the
-field's x axis points comes from the season's field (see [Units and geometry]({{ '/platform/units-and-geometry/' | relative_url }})).
+field's x axis points, and the zones and field elements drawn under the robot, come from the season's field (see
+[Units and geometry]({{ '/platform/units-and-geometry/' | relative_url }}#layout)).
 
 `mark(label, point)` marks a point on it, like `show()` a line, for the loop it was marked in:
 

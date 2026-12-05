@@ -93,6 +93,7 @@ val DecodeField = Field(
 | `referenceAlliance`  | the alliance poses in code are written for, red by default                               |
 | `redStation`, `blueStation` | the walls the drivers stand at; field-centric driving needs it                    |
 | `tileSize`           | 24 inches                                                                                |
+| `layout`             | the zones and field elements the field view draws, none by default (see below)           |
 
 Then:
 
@@ -100,6 +101,40 @@ Then:
   autonomous paths are written once;
 - **`field.driversFace(alliance)`** is the way the alliance's drivers look, for field-centric driving;
 - **`field.contains(point)`** and **`field.clamp(point)`** keep points within the walls.
+
+### Layout
+
+The [field view]({{ '/platform/telemetry/' | relative_url }}#the-field-view) draws the season's zones and field
+elements, under the robot, as the season's field lists them in its last argument. The list is made the first time it
+is drawn, on the field, so it can use `forAlliance` and `tile`:
+
+```kotlin
+val BiobuzzField = Field(
+    xAxis = FieldDirection.AWAY_FROM_AUDIENCE,
+    symmetry = FieldSymmetry.ROTATE_180,
+    redStation = FieldDirection.AUDIENCE_LEFT,
+) {
+    // Red's LOADING ZONE, against its wall, and blue's, turned half a turn
+    val zone = listOf(Point(62.2.cm, 154.9.cm), Point(120.6.cm, 154.9.cm), Point(120.6.cm, 182.9.cm), Point(62.2.cm, 182.9.cm))
+    listOf(
+        FieldShape.polygon(zone, fill = "rgba(224, 49, 49, 0.18)", line = "#e03131", dashed = true),
+        FieldShape.polygon(zone.map { forAlliance(it, Alliance.BLUE) }, fill = "rgba(28, 126, 214, 0.18)", line = "#1c7ed6", dashed = true),
+        // A FLOWER, and the HIVE's crossbar
+        FieldShape.circle(Point((-61).cm, 175.9.cm), 6.cm, fill = "rgba(64, 192, 87, 0.35)", line = "#2f9e44"),
+        FieldShape.line(Point(0.cm, (-62.8).cm), Point(0.cm, 62.8.cm), color = "#868e96", width = 3.0),
+    )
+}
+```
+
+| `FieldShape`                                   | Draws                                                    |
+|------------------------------------------------|----------------------------------------------------------|
+| `polygon(points, fill, line, dashed)`          | a zone or a field element's footprint, filled, outlined or both |
+| `circle(center, radius, fill, line, dashed)`   | a round one                                              |
+| `line(from, to, color, width)`                 | a wall or a bar, `width` in pixels                       |
+| `label(at, text, color)`                       | text, centered on the point                              |
+
+Colors are CSS colors, like `"#e03131"` or `"rgba(224, 49, 49, 0.18)"`. The layout stays the same all match: the
+robot sends it once, when a page first draws the field, not with every update.
 
 ### Tiles
 

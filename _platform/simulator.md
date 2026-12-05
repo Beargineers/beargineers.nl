@@ -140,8 +140,12 @@ object Biobuzz : SimulatedSeason(BiobuzzField) {
 | `stack`                   | balls stacked over a spot, like a FLOWER's: an intake takes the bottom one, and the next drops |
 | `container`               | holds balls, like a HIVE cell: balls get in through its `Opening`, and it tells the season. With the opening's `depth`, it is a box behind the opening, and balls that miss bounce off it |
 | `after`                   | does something later, like the HIVE tipping over                                            |
-| `draw`, `drawing`         | shapes on the field view: zones, field elements, as they are at the moment                  |
+| `draw`, `drawing`         | shapes on the field view, as they are at the moment, like which HIVE cell is up             |
 | `status`                  | what the Driver Station page says about the field, like the score                           |
+
+What stays put all match, like the zones and the field elements' footprints, goes in the field's
+[layout]({{ '/platform/units-and-geometry/' | relative_url }}#layout) instead: the field view draws it on the robot too.
+The shapes are the same, `FieldShape`s from `nl.beargineers.platform.geometry`.
 
 The robot's mechanisms are an object of `RobotSimulation` for its class, described from its parts. Points and angles
 are the robot's: from its center, x forward and y to its left. Its body, as big as `robotSize` says, pushes balls out
