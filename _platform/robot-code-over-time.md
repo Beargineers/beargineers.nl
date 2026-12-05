@@ -73,7 +73,8 @@ right away, like a button handler: code after it runs too.
 
 ```kotlin
 override suspend fun CoroutineScope.onStart() {
-    everyTick { show("Pose") { robot.localizer.pose } }     // shows the pose while the robot drives
+    // Shows how far the basket is while the robot drives
+    everyTick { show("To the basket") { robot.localizer.pose.distanceTo(BASKET) } }
     robot.follower.driveTo(SPIKE_1)
     robot.follower.driveTo(BASKET)
 }

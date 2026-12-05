@@ -89,7 +89,7 @@ start actions from a laptop:
 
 ```kotlin
 everyTick {
-    show("Pose") { robot.localizer.pose }          // computed only when lines are sent
+    show("To the goal") { robot.localizer.pose.distanceTo(GOAL) }    // computed only when lines are sent
     graph("shooter rpm", robot.shooter.rpm)
 }
 command("forward 60 cm") { robot.follower.driveTo(Pose(60.cm, 0.cm, 0.degrees)) }

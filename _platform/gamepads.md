@@ -57,7 +57,7 @@ In INIT, buttons can get the robot ready, like telling it where it stands:
 ```kotlin
 override suspend fun CoroutineScope.onInit() {
     controller1.a.onPress { robot.localizer.pose = Pose.ZERO }
-    everyTick { show("Pose (A: zero)", robot.localizer.pose) }
+    everyTick { show("A: the robot stands at pose zero") }
 }
 ```
 

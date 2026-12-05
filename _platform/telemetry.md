@@ -9,14 +9,14 @@ Opmodes and parts of the robot show lines on the Driver Station:
 
 ```kotlin
 show("Intake", intake.mode)                                   // Intake: ON
-show("Pose") { localizer.pose }                               // computed only when lines are sent
+show("To the goal") { localizer.pose.distanceTo(goal) }       // computed only when lines are sent
 show("Press A to start the intake")                           // a line of its own
 ```
 
 A line is shown for the loop it was shown in, so code that shows something does it every loop, in `everyTick` or a
 part's `update()`. Loops are much faster than anyone can read, so lines are only collected every
 `telemetry.updateInterval` (100 ms): in the loops between, `show()` does nothing and values are never turned into text.
-For a value that is costly to make, pass a block, like the pose above: it runs only in loops that collect lines.
+For a value that is costly to make, pass a block, like the distance above: it runs only in loops that collect lines.
 
 The Driver Station's first lines are the platform's own. Until START, those are the opmode's
 [choices]({{ '/platform/opmodes/' | relative_url }}#choices-in-init), then what needs attention, a line each marked ⚠,
