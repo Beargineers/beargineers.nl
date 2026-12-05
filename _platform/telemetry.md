@@ -153,7 +153,7 @@ The Quickstart comes with the plugin. Another project adds it in two places: the
 
 ```groovy
 plugins {
-    id 'nl.beargineers.platform' version '0.2.0' apply false
+    id 'nl.beargineers.platform' version '0.4.0' apply false
 }
 ```
 
