@@ -152,8 +152,8 @@ are the robot's: from its center, x forward and y to its left. Its body, as big 
 of the way:
 
 ```kotlin
-object A2Simulation : RobotSimulation<A2Robot>(A2Robot::class.java) {
-    override fun Mechanisms.describe(robot: A2Robot) {
+object WinnieSimulation : RobotSimulation<Winnie>(Winnie::class.java) {
+    override fun Mechanisms.describe(robot: Winnie) {
         val table = turntable("table", Point((-0.7).cm, 7.4.cm), radius = 11.cm, pockets = 4, height = 6.1.cm) {
             angleOf(robot.table)
         }
@@ -189,8 +189,8 @@ The field view draws the mechanisms on the robot where it really is:
   speed;
 - a distance sensor's dot, and a line to the ball it sees.
 
-Anything else goes in a `drawing`, with the same shapes as the field's, in the robot's frame. A2's door, across the
-pollen exit while it is shut:
+Anything else goes in a `drawing`, with the same shapes as the field's, in the robot's frame. Winnie's door, across
+the pollen exit while it is shut:
 
 ```kotlin
 val door = FieldShape.line(Point(9.5.cm, (-7.5).cm), Point((-2.1).cm, (-10.6).cm), color = "#212529", width = 4.0)
